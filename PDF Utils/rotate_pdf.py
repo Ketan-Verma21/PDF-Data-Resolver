@@ -1,6 +1,6 @@
 from pypdf import PdfReader, PdfWriter
-input_pdf=r"D:\LMC\Balaji Associates\RA-05\Scanned\RA-05_merged.pdf"
-output_pdf=r"D:\LMC\Balaji Associates\RA-05\Scanned\RA-05_rotated.pdf"
+input_pdf=r"D:\LMC\Balaji Associates\RA-05\Scanned\Part B.pdf"
+output_pdf=r"D:\LMC\Balaji Associates\RA-05\Scanned\Part B1.pdf"
 reader = PdfReader(input_pdf)
 writer = PdfWriter()
 

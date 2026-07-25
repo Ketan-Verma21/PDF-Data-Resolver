@@ -3,23 +3,16 @@ from PyPDF2 import PdfMerger
 merger = PdfMerger()
 
 pdfs = [
-    r"D:\LMC\Balaji Associates\RA-05\Scanned\Ra -05_260721_115017.pdf",
-    r"D:\LMC\Balaji Associates\RA-05\Scanned\Ra -05_260721_115847.pdf",
-    r"D:\LMC\Balaji Associates\RA-05\Scanned\Ra -05_260721_120139.pdf",
-    r"D:\LMC\Balaji Associates\RA-05\Scanned\Ra -05_260721_120305.pdf",
-    r"D:\LMC\Balaji Associates\RA-05\Scanned\Ra -05_260721_120643.pdf",
-    r"D:\LMC\Balaji Associates\RA-05\Scanned\Ra -05_260721_120918.pdf",
-    r"D:\LMC\Balaji Associates\RA-05\Scanned\Ra -05_260721_121148.pdf",
-    r"D:\LMC\Balaji Associates\RA-05\Scanned\Ra -05_260721_170517.pdf",
-    r"D:\LMC\Balaji Associates\RA-05\Scanned\Ra -05_260721_171348.pdf",
-    r"D:\LMC\Balaji Associates\RA-05\Scanned\Ra -05_260721_171613.pdf",
-    r"D:\LMC\Balaji Associates\RA-05\Scanned\Ra -05_260721_171816.pdf"
+  r"D:\LMC\Akshika DBG\4510018869\RA-01\Scanned\RA-1, Po no-869_260709_123739.pdf",
+r"D:\LMC\Akshika DBG\4510018869\RA-01\Scanned\Ra-1, po no-869_260709_125133.pdf",
+r"D:\LMC\Akshika DBG\4510018869\RA-01\Scanned\Ra-1, po no-869_260709_125442.pdf",
+r"D:\LMC\Akshika DBG\4510018869\RA-01\Scanned\Ra-1, po no-869_260709_125626.pdf"
 ]
 
 for pdf in pdfs:
     merger.append(pdf)
 
-output_file = r"D:\LMC\Balaji Associates\RA-05\Scanned\RA-05_merged.pdf"
+output_file = r"D:\LMC\Akshika DBG\4510018869\RA-01\Scanned\RA-01_merged.pdf"
 merger.write(output_file)
 merger.close()
 

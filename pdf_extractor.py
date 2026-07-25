@@ -45,9 +45,11 @@ class PdfGroupExtractor:
 
     def _process_group(self, group_rows):
         current_name = self.row_resolver.name_at(group_rows[0])
+        group_id = self.row_resolver.group_id_at(group_rows[0])
         count = len(group_rows)
 
-        group_layout = self.layout.compute(self._current_page, count)
+        gi_pages = self.config.gi_pages_for(group_id)
+        group_layout = self.layout.compute(self._current_page, count, gi_pages=gi_pages)
 
         if group_layout.last_page_used >= len(self.reader.pages):
             print(
@@ -62,7 +64,7 @@ class PdfGroupExtractor:
         folder_paths = self._process_rows(current_name, count, group_rows, group_layout)
 
         if not self.config.dry_run:
-            self._write_gi_page(group_layout.gi_page, folder_paths)
+            self._write_gi_pages(group_layout.gi_pages, folder_paths)
 
         self._current_page += group_layout.total_pages
         return False
@@ -93,7 +95,7 @@ class PdfGroupExtractor:
                     "Folder Name": folder_name,
                     "MIR Page": (mir_page + 1) if mir_page is not None else "N/A",
                     "PNG Page": jc_page + 1,
-                    "GI Page": group_layout.gi_page + 1,
+                    "GI Page(s)": self._format_gi_pages(group_layout.gi_pages),
                 })
             else:
                 self._write_customer_pages(customer_folder, mir_page, jc_page)
@@ -110,9 +112,21 @@ class PdfGroupExtractor:
         for label, page in pages_to_write:
             self._write_single_page(page, os.path.join(customer_folder, label))
 
-    def _write_gi_page(self, gi_page, folder_paths):
+    def _write_gi_pages(self, gi_pages, folder_paths):
         for folder in folder_paths:
-            self._write_single_page(gi_page, os.path.join(folder, "GI.pdf"))
+            out_path = os.path.join(folder, "GI.pdf")
+            writer = PdfWriter()
+            for page_index in gi_pages:
+                writer.add_page(self.reader.pages[page_index])
+            with open(out_path, "wb") as f:
+                writer.write(f)
+
+    @staticmethod
+    def _format_gi_pages(gi_pages):
+        one_indexed = [p + 1 for p in gi_pages]
+        if len(one_indexed) == 1:
+            return str(one_indexed[0])
+        return f"{one_indexed[0]}-{one_indexed[-1]}"
 
     def _write_single_page(self, page_index, out_path):
         writer = PdfWriter()

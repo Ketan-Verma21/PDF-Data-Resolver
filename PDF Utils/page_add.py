@@ -1,9 +1,9 @@
 from PyPDF2 import PdfReader, PdfWriter
 
-input_pdf = r"D:\LMC\LAV\RA-12\Scanned\RA-12_v10.pdf"
-output_pdf = r"D:\LMC\LAV\RA-12\Scanned\RA-12_v11.pdf"
+input_pdf = r"D:\LMC\Balaji Associates\RA-02\Scanned\RA-02_merged.pdf"
+output_pdf = r"D:\LMC\Balaji Associates\RA-02\Scanned\RA-02_v2.pdf"
 
-page_after = 1088          # Insert after this page number
+page_after = 183          # Insert after this page number
 num_blank_pages = 2      # Number of blank pages to insert
 
 reader = PdfReader(input_pdf)
